@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cartographie des projets OIF – Connexion</title>
+  <style>
+    :root {
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --brand: #2563eb;
+      --brand-hover: #1d4ed8;
+      --error: #b91c1c;
+      --radius: 16px;
+      --shadow: 0 10px 25px rgba(0,0,0,.1);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color: var(--text);
+      display: grid; place-items: center;
+      background: #e6f0ff;
+    }
+    .bg { position: fixed; inset: 0; z-index: -2;
+      background-image: url('BACKGROUND_IMAGE.jpg'); background-size: cover; background-position: center; }
+    .veil { position: fixed; inset: 0; z-index: -1;
+      background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,255,255,.75)); backdrop-filter: blur(2px); }
+    .card { width: min(920px, 95vw); background: var(--card-bg); border-radius: var(--radius); box-shadow: var(--shadow);
+      overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+    @media (max-width: 900px) { .card { grid-template-columns: 1fr; min-height: unset; } .art { display: none; } }
+    .content { padding: 40px 36px; position: relative; }
+    .brand-line { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .brand { font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: .2px; }
+    .flag { font-size: 20px; opacity: .9; }
+    .subtitle { color: var(--muted); margin-top: 6px; font-size: 14px; }
+    form { margin-top: 28px; display: grid; gap: 16px; }
+    .field { position: relative; }
+    .label { font-size: 14px; margin-bottom: 6px; display: block; color: var(--muted); }
+    .input { width: 100%; padding: 14px 44px 14px 14px; font-size: 16px;
+      border: 1px solid #e5e7eb; border-radius: 12px; outline: none; background: #fff; }
+    .input:focus { border-color: #c7d2fe; box-shadow: 0 0 0 4px rgba(37,99,235,.1); }
+    .eye { position: absolute; right: 10px; top: 36px; width: 36px; height: 36px; display: grid; place-items: center;
+      border-radius: 10px; cursor: pointer; border: 1px solid transparent; }
+    .eye:hover { background: #f3f4f6; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+    .remember { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+    .link { font-size: 14px; color: var(--brand); text-decoration: none; }
+    .link:hover { text-decoration: underline; }
+    .button { width: 100%; padding: 14px; border: none; border-radius: 12px; background: var(--brand); color: #fff;
+      font-size: 16px; font-weight: 600; cursor: pointer; transition: background .15s ease-in-out; }
+    .button:hover { background: var(--brand-hover); }
+    .error { color: var(--error); font-size: 14px; margin-top: 6px; min-height: 18px; }
+    .art { background: linear-gradient(135deg, rgba(37,99,235,.08), rgba(37,99,235,.04)); padding: 24px; display: grid; place-items: center; position: relative; }
+    .art-inner { display: grid; gap: 18px; text-align: center; max-width: 360px; }
+    .art h2 { margin: 0; font-size: clamp(18px, 2.5vw, 22px); }
+    .art p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .illus { width: 100%; aspect-ratio: 4/3; border-radius: 16px; overflow: hidden; background: #e5e7eb;
+      background-image: url('BACKGROUND_IMAGE.jpg'); background-size: cover; background-position: center; box-shadow: var(--shadow); }
+    footer { margin-top: 18px; font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+  <main class="card" role="main">
+    <section class="content">
+      <div class="brand-line">
+        <div class="brand">Cartographie des projets OIF</div>
+        <div class="flag" aria-label="Langue: Français">🇫🇷</div>
+      </div>
+      <div class="subtitle">Accédez à la carte publique des projets de l’OIF.</div>
+      <form id="login-form" aria-label="Formulaire de connexion">
+        <div class="field">
+          <label class="label" for="username">Nom d’utilisateur</label>
+          <input class="input" id="username" name="username" type="email" placeholder="prenom.nom@francophonie.org" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label class="label" for="password">Mot de passe</label>
+          <input class="input" id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required />
+          <button class="eye" type="button" id="togglePwd" aria-label="Afficher / masquer le mot de passe" title="Afficher / masquer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" stroke="#6b7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="3" stroke="#6b7280" stroke-width="2"/>
+            </svg>
+          </button>
+        </div>
+        <div class="row">
+          <label class="remember"><input type="checkbox" id="remember" /> Mémoriser</label>
+          <a class="link" href="#" id="forgot">Vous avez perdu votre mot de passe ?</a>
+        </div>
+        <button class="button" type="submit">S’identifier</button>
+        <div class="error" id="error" role="alert" aria-live="polite"></div>
+      </form>
+      <footer>Pour la production, utilisez HTTPS (Netlify) et gardez les secrets dans les variables d’environnement.</footer>
+    </section>
+    <aside class="art" aria-hidden="true">
+      <div class="art-inner">
+        <div class="illus"></div>
+        <h2>Bienvenue</h2>
+        <p>Connectez-vous pour accéder à la cartographie publique des projets de l’OIF.</p>
+      </div>
+    </aside>
+  </main>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const username = $("#username");
+    const password = $("#password");
+    const remember = $("#remember");
+    const error = $("#error");
+    $("#togglePwd").addEventListener("click", () => {
+      const type = password.getAttribute("type") === "password" ? "text" : "password";
+      password.setAttribute("type", type);
+    });
+    $("#forgot").addEventListener("click", (e) => {
+      e.preventDefault();
+      const mailto = `mailto:support@francophonie.org?subject=Réinitialisation%20mot%20de%20passe&body=Bonjour,%0D%0A%0D%0AIdentifiant: ${encodeURIComponent(username.value)}%0D%0A`;
+      window.location.href = mailto;
+    });
+    $("#login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      error.textContent = "";
+      const body = { username: username.value.trim(), password: password.value, remember: remember.checked };
+      try {
+        const res = await fetch("/.netlify/functions/login", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(body)
+        });
+        const ct = res.headers.get("content-type") || "";
+        const text = await res.text();
+        if (!ct.includes("application/json")) {
+          throw new Error(text || `Réponse inattendue du serveur (${res.status})`);
+        }
+        const data = JSON.parse(text);
+        if (!res.ok || !data.ok) throw new Error(data.error || "Identifiant ou mot de passe invalide.");
+        window.location.href = data.redirect;
+      } catch (err) {
+        error.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

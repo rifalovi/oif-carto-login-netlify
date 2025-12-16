@@ -1,0 +1,13 @@
+{
+  "name": "oif-carto-login-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo \"No build step\""
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1"
+  }
+}
