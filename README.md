@@ -8,11 +8,18 @@ Version prête pour **Netlify** (hébergement statique + **Functions** pour /log
    - Build command: *(vide)*
    - Publish directory: `public`
    - Functions directory: `netlify/functions`
-3. **Variables d’environnement** (Site settings → Environment) :
-   - `REDIRECT_URL` = `https://cartographie-oif.yulcom.ca/public-map`
-   - `ACCOUNTS_JSON` = `{ "bureau.adm@francophonie.org":"Buradm@2025", "andre.boutna@francophonie.org":"Boutna@2025", "monique.vilayphonh@francophonie.org":"Vilayphonh@2025", "nom.prenom@francophonie.org":"Carto_OIF2@25" }`
-   - (Optionnel) `ACCOUNTS_HASHED` = `{ "email":"$2b$10$hash...", ... }` si vous préférez stocker des hachés bcrypt.
-4. Déployez et testez : saisissez un compte, vous serez redirigé vers la carto publique.
+3. **Variables d'environnement** (Site settings → Environment), à saisir **uniquement dans l'interface Netlify**, jamais dans ce dépôt :
+   - `REDIRECT_URL` = URL de la carte vers laquelle rediriger après connexion.
+   - `ACCOUNTS_HASHED` = `{ "prenom.nom@exemple.org": "$2b$10$<hache bcrypt>", ... }` (recommandé : les mots de passe ne sont stockés que sous forme hachée).
+   - `ACCOUNTS_JSON` = `{ "prenom.nom@exemple.org": "<mot de passe>", ... }` (mode de secours en clair, à éviter).
+4. Déployez et testez : saisissez un compte, vous serez redirigé vers la carte.
+
+Pour produire un haché bcrypt : `node -e "require('bcrypt').hash(process.argv[1], 10).then(console.log)" 'mot-de-passe'`.
+
+## Sécurité
+- Aucun identifiant ni mot de passe ne doit figurer dans ce dépôt, ni dans le README, ni dans le code, ni dans `netlify.toml`.
+- Tout mot de passe ayant déjà été publié dans l'historique git doit être considéré comme compromis et changé.
+- Privilégiez `ACCOUNTS_HASHED` ; `ACCOUNTS_JSON` n'existe que pour la compatibilité.
 
 ## Remarques
 - Pas de session nécessaire : on redirige directement après authentification.
